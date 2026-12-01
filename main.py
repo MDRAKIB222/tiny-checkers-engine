@@ -19,7 +19,7 @@ KP=[0,4,8,10,10,8,4,0]
 KF=[0,3,5,6,6,5,3,0]
 INF=10**9
 MATE=100000
-BUD=15000
+BUD=20000
 N=[0]
 T={}
 K={}
@@ -78,7 +78,6 @@ def ev(B,sd):
    r=R[b] if sg>0 else 7-R[b]
    s+=sg*(100+MP[r] if not kg else 130+KP[r]+KF[F[b]])
  s+=s*(24-n)//16
- s+=4*((bm&15).bit_count()-(wm>>28).bit_count())
  return s if sd==0 else -s
 def Z(B,sd,d,a,b,pl,q):
  N[0]+=1
@@ -114,10 +113,10 @@ def Z(B,sd,d,a,b,pl,q):
    rd=d-1
    if d>=3 and not x[1] and i>=3:rd=d-2
    sc=-Z(nb,1-sd,rd,-a-1,-a,pl+1,nq)
-   if sc>a and rd<d-1:
-    sc=-Z(nb,1-sd,d-1,-a-1,-a,pl+1,nq)
    if sc>a:
-    sc=-Z(nb,1-sd,d-1,-b,-a,pl+1,nq)
+    if rd<d-1:sc=-Z(nb,1-sd,d-1,-a-1,-a,pl+1,nq)
+    if sc>a:sc=-Z(nb,1-sd,d-1,-b,-a,pl+1,nq)
+   if sc<=a:continue
   if sc>bs:bs=sc;bmv=x[0]
   if bs>a:
    a=bs;fl=0
