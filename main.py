@@ -144,7 +144,7 @@ def best(pos,legal):
  bv=None
  N[0]=0
  if len(T)>250000:T.clear()
- for dep in range(1,20):
+ for dep in range(1,13):
   try:
    cur=None;a=-INF
    for t in sorted(d,key=lambda t:0 if t==bv else 1):
