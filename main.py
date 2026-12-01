@@ -14,7 +14,7 @@ for s in range(32):
   x=R[s]+a;y=F[s]+b
   if 0<=x<8 and 0<=y<8:S[s][d]=x*4+y//2
   if 0<=x+a<8 and 0<=y+b<8:J[s][d]=(x+a)*4+(y+b)//2
-MP=[0,5,10,16,24,34,46,60]
+MP=[0,0,2,5,8,12,17,0]
 KP=[0,4,8,10,10,8,4,0]
 KF=[0,3,5,6,6,5,3,0]
 INF=10**9
@@ -71,13 +71,14 @@ def gn(B,sd):
  return mv
 def ev(B,sd):
  bm,bk,wm,wk=B
- s=0;n=0
+ s=0;n=0;t=0
  for m,sg,kg in ((bm,1,0),(bk,1,1),(wm,-1,0),(wk,-1,1)):
   while m:
    l=m&-m;b=l.bit_length()-1;m^=l;n+=1
    r=R[b] if sg>0 else 7-R[b]
-   s+=sg*(100+MP[r] if not kg else 130+KP[r]+KF[F[b]])
- s+=s*(24-n)//16
+   v=100+MP[r] if not kg else 130+KP[r]+KF[F[b]]
+   s+=sg*v;t+=sg*(130 if kg else 100)
+ s+=t*(24-n)//96
  return s if sd==0 else -s
 def Z(B,sd,d,a,b,pl,q):
  N[0]+=1
