@@ -18,8 +18,7 @@ MP=[0,0,2,5,8,12,17,0]
 KP=[0,4,8,10,10,8,4,0]
 KF=[0,3,5,6,6,5,3,0]
 INF=10**9
-MATE=100000
-BUD=24000
+BUD=20000
 N=[0]
 T={}
 K={}
@@ -76,7 +75,7 @@ def ev(B,sd):
   while m:
    l=m&-m;b=l.bit_length()-1;m^=l;n+=1
    r=R[b] if sg>0 else 7-R[b]
-   v=100+MP[r] if not kg else 130+KP[r]+KF[F[b]]
+   v=(100+MP[r]+(3 if 2<=r<=5 and 2<=F[b]<=5 else 0)-(F[b] in (0,7))) if not kg else 130+KP[r]+KF[F[b]]
    s+=sg*v;t+=sg*(130 if kg else 100)
  s+=t*(24-n)//96
  return s if sd==0 else -s
@@ -85,9 +84,9 @@ def Z(B,sd,d,a,b,pl,q):
  if N[0]>=BUD:raise A
  if q>=40:return 0
  mv=gn(B,sd)
- if not mv:return -MATE+pl
+ if not mv:return -100000+pl
  bm,bk,wm,wk=B
- ky=bm|bk<<32|wm<<64|wk<<96|sd<<128|q<<129
+ ky=(bm,bk,wm,wk,sd,q)
  e=T.get(ky)
  if e and e[0]>=d:
   if e[2]==0:return e[1]
@@ -163,5 +162,5 @@ while True:
  if g["status"]=="done":break
  while g["status"]=="your_move":
   g=P("/move",{"game":g["game"],"move":best(g["position"],g["legal_moves"])})
- print("game",g["game"],g.get("outcome"),g.get("reason"),file=sys.stderr)
-print("done",g.get("wins"),g.get("draws"),g.get("losses"),file=sys.stderr)
+ print(g["game"],g["outcome"],g["reason"],file=sys.stderr)
+print("done",g["wins"],g["draws"],g["losses"],file=sys.stderr)
