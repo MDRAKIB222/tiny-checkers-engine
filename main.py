@@ -75,7 +75,7 @@ def ev(B,sd):
   while m:
    l=m&-m;b=l.bit_length()-1;m^=l;n+=1
    r=R[b] if sg>0 else 7-R[b]
-   v=(100+MP[r]+(3 if 2<=r<=5 and 2<=F[b]<=5 else 0)-(F[b] in (0,7))) if not kg else 130+KP[r]+KF[F[b]]
+   v=100+MP[r] if not kg else 130+KP[r]+KF[F[b]]
    s+=sg*v;t+=sg*(130 if kg else 100)
  s+=t*(24-n)//96
  return s if sd==0 else -s
@@ -144,7 +144,7 @@ def best(pos,legal):
  bv=None
  N[0]=0
  if len(T)>250000:T.clear()
- for dep in range(1,13):
+ for dep in range(1,20):
   try:
    cur=None;a=-INF
    for t in sorted(d,key=lambda t:0 if t==bv else 1):
